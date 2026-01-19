@@ -1,0 +1,21 @@
+﻿@model Repo.EF.Models.Students
+
+@{
+    ViewBag.Title = "Delete Student";
+}
+
+<h2>Delete Student</h2>
+
+<p>Are you sure you want to delete this student?</p>
+
+<div>
+    <strong>@Model.Name</strong> (@Model.Email)
+</div>
+
+@using (Html.BeginForm("DeleteStudents", "Student"))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.studentId)
+    <button type="submit" class="btn btn-danger">Delete</button>
+    @Html.ActionLink("Cancel", "GetAllStudents", null, new { @class = "btn btn-secondary" })
+}

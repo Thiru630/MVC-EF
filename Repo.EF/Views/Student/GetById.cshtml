@@ -1,0 +1,14 @@
+﻿@model Repo.EF.Models.Students
+
+@{
+    ViewBag.Title = "Student Details";
+}
+
+<h2>Student Details</h2>
+
+<p><strong>ID:</strong> @Model.studentId</p>
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Age:</strong> @Model.Age</p>
+<p><strong>Email:</strong> @Model.Email</p>
+
+@Html.ActionLink("Back to List", "GetAllStudents", null, new { @class = "btn btn-secondary" })

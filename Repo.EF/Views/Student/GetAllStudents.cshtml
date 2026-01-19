@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Repo.EF.Models.Students>
+
+@{
+    ViewBag.Title = "All Students";
+}
+
+<h2>All Students</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>StudentId</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.studentId</td>
+                <td>@student.Name</td>
+                <td>@student.Age</td>
+                <td>@student.Email</td>
+                <td>
+                    @Html.ActionLink("Details", "GetById", new { id = student.studentId }, new { @class = "btn btn-info" })
+                    @Html.ActionLink("Edit", "UpdateStudent", new { id = student.studentId }, new { @class = "btn btn-warning" })
+                    @Html.ActionLink("Delete", "DeleteStudent", new { id = student.studentId }, new { @class = "btn btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
